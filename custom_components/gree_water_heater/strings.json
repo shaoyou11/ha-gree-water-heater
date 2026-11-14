@@ -1,0 +1,1 @@
+{"config":{"step":{"user":{"title":"格力热水器局域网适配","data":{"source_entity":"原生格力设备"}}},"error":{"invalid_source":"请选择原生 Gree 实体"},"abort":{"already_configured":"该热水器已经配置"}}}
