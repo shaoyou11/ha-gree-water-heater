@@ -10,3 +10,4 @@ jobs:
           python-version: '3.13'
       - run: python -m compileall -q custom_components
       - run: python -c "import json,pathlib; [json.loads(p.read_text()) for p in pathlib.Path('.').rglob('*.json') if '.git' not in p.parts]"
+      - run: python -m unittest discover -s tests -v

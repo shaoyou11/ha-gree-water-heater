@@ -57,6 +57,18 @@ class WaterCoordinator(DataUpdateCoordinator):
             async with asyncio.timeout(35):
                 async with guard.query_lock:
                     await guard.ensure_bound()
+                    try:
+                        return await self.query_locked(device)
+                    except TimeoutError:
+                        now = asyncio.get_running_loop().time()
+                        if now < getattr(self, "_next_status_retry", 0):
+                            raise
+                        self._next_status_retry = now + 180
+                # Release shared lock while waiting. Never retry a control command.
+                await asyncio.sleep(2)
+                device, guard = self.connection()
+                async with guard.query_lock:
+                    await guard.ensure_bound()
                     return await self.query_locked(device)
         except Exception as exc:
             raise UpdateFailed('No verified hot-water status response') from exc

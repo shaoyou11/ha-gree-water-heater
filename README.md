@@ -2,11 +2,15 @@
 
 格力原生集成上的空气能热水器适配，复用已有凭据。
 
+## 0.1.2 更新说明
+
+热水器读取状态超时时释放共享锁，等待 2 秒后重新获取连接并重试一次。 每个协调器 180 秒内最多额外重试一次，仅重试读取。新增重试和冷却回归测试。
+
 ## 安装与更新
 
 在 HACS / Home Assistant Marketplace 的自定义仓库中添加 `shaoyou11/ha-gree-water-heater`，类型选择 Integration。下载后重启 Home Assistant，在“设备与服务”中添加本集成；已有配置项会继续复用，更新不要求删除实体或重新配对。
 
-当前版本：`0.1.1`。发布版本使用 GitHub Releases，更新前请创建 Home Assistant 备份；若行为异常，可通过 Marketplace 重新下载上一个版本并重启回滚。
+当前版本：`0.1.2`。发布版本使用 GitHub Releases，更新前请创建 Home Assistant 备份；若行为异常，可通过 Marketplace 重新下载上一个版本并重启回滚。
 
 ## 使用边界
 
